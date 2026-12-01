@@ -60,9 +60,6 @@ dfu-util
 dhclient
 dmenu
 dnsmasq
-docker
-docker-buildx
-docker-compose
 dolphin
 dosfstools
 drawio-desktop
@@ -72,7 +69,6 @@ epiphany
 ethtool
 ex-vi-compat
 exfatprogs
-exo
 extension-manager
 f2fs-tools
 fastfetch
@@ -91,7 +87,6 @@ fprintd
 fuzzel
 fzf
 gammastep
-garcon
 gdm
 geckodriver
 geeqie
@@ -173,7 +168,9 @@ linux-firmware
 linux-headers
 linux-lts
 linux-zen
+lldpd
 loupe
+lsof
 lua-language-server
 luarocks
 ly
@@ -187,9 +184,7 @@ neovim
 net-tools
 network-manager-applet
 networkmanager
-networkmanager-l2tp
 networkmanager-openvpn
-networkmanager-vpn-plugin-l2tp
 nginx
 ninja
 nmap
@@ -212,6 +207,7 @@ perl-file-homedir
 perl-image-exiftool
 perl-unicode-linebreak
 perl-yaml-tiny
+perl-image-exiftool
 picom
 pik
 pipewire-alsa
@@ -418,6 +414,7 @@ xfdesktop
 xfwm4
 xorg-xbacklight
 xorg-xev
+xorg-xinit
 xorg-xwayland
 xss-lock
 xterm

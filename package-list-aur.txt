@@ -1,4 +1,4 @@
-android-studio
+archlinux-themes-sddm
 art-rawconverter-bin
 aws-sam-cli-bin
 clipman
@@ -10,7 +10,6 @@ drm-colortemp
 firefox-extension-video-download-helper
 gnome-shell-extension-pop-shell-git
 google-chrome
-gridcraft-bin
 kiro-cli
 libinput-gestures
 lightscreen
