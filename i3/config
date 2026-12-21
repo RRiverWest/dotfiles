@@ -24,7 +24,6 @@ font pango:JetBrainsMono 8
 
 exec --no-startup-id dex --autostart --environment i3
 
-exec --no-startup-id kitty 
 exec --no-startup-id sh -c "setxkbmap -option ctrl:nocaps"
 
 # The combination of xss-lock, nm-applet and pactl is a popular choice, so
@@ -35,7 +34,7 @@ exec --no-startup-id sh -c "setxkbmap -option ctrl:nocaps"
 # exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
 
 # wallpaper
-exec --no-startup-id feh --randomize --bg-max ~/dotfiles/wallpaper/wm/*
+# exec --no-startup-id feh --randomize --bg-max ~/dotfiles/wallpaper/wm/*
 
 # color temperature
 exec --no-startup-id redshift -O 4000
@@ -45,21 +44,21 @@ exec --no-startup-id redshift -O 4000
 # exec --no-startup-id nm-applet
 
 # Use pactl to adjust volume in PulseAudio.
-set $refresh_i3status killall -SIGUSR1 i3status
-bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5% && $refresh_i3status
-bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5% && $refresh_i3status
-bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
-bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
-bindsym XF86AudioPlay exec --no-startup-id playerctl play-pause
-bindsym XF86AudioNext exec --no-startup-id playerctl next
-bindsym XF86AudioPrev exec --no-startup-id playerctl previous
+# set $refresh_i3status killall -SIGUSR1 i3status
+# bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5% && $refresh_i3status
+# bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5% && $refresh_i3status
+# bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
+# bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
+# bindsym XF86AudioPlay exec --no-startup-id playerctl play-pause
+# bindsym XF86AudioNext exec --no-startup-id playerctl next
+# bindsym XF86AudioPrev exec --no-startup-id playerctl previous
 # bindsym XF86MonBrightnessDown exec  --no-startup-id brightnessctl set 5%-
 # bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set 5%+
-bindsym XF86MonBrightnessDown exec --no-startup-id bash -c 'v=$(xfpm-power-backlight-helper --get-brightness); m=$(xfpm-power-backlight-helper --get-max-brightness); ((v-=m/20)); ((v<1?v=1:0)); xfpm-power-backlight-helper --set-brightness $v'
-bindsym XF86MonBrightnessUp exec --no-startup-id bash -c 'v=$(xfpm-power-backlight-helper --get-brightness); m=$(xfpm-power-backlight-helper --get-max-brightness); ((v+=m/20)); ((v>m?v=m:0)); xfpm-power-backlight-helper --set-brightness $v'
+# bindsym XF86MonBrightnessDown exec --no-startup-id bash -c 'v=$(xfpm-power-backlight-helper --get-brightness); m=$(xfpm-power-backlight-helper --get-max-brightness); ((v-=m/20)); ((v<1?v=1:0)); xfpm-power-backlight-helper --set-brightness $v'
+# bindsym XF86MonBrightnessUp exec --no-startup-id bash -c 'v=$(xfpm-power-backlight-helper --get-brightness); m=$(xfpm-power-backlight-helper --get-max-brightness); ((v+=m/20)); ((v>m?v=m:0)); xfpm-power-backlight-helper --set-brightness $v'
 
 # Main mod Enter
-set $mod Mod4  
+set $mod Mod4
 set $left h
 set $down j
 set $up k
@@ -67,21 +66,20 @@ set $right l
 # use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod
 
-set $menu rofi -show combi -show-icons
-# set $menu ulauncher
+set $menu lxqt-runner 
+set $term kitty
 # move tiling windows via drag & drop by left-clicking into the title bar,
 # or left-clicking anywhere into the window while holding the floating modifier.
 tiling_drag modifier titlebar
 
 # start a terminal
-bindsym $mod+Return exec --no-startup-id kitty
+bindsym $mod+Return exec --no-startup-id $term
 
 # kill focused window
 bindsym $mod+Shift+q kill
 
 # start dmenu (a program launcher)
 # bindsym $mod+d exec --no-startup-id dmenu_run
-# bindsym $mod+Space exec $menu 
 bindsym $mod+space exec --no-startup-id $menu
 # A more modern dmenu replacement is rofi:
 # bindsym $mod+d exec "rofi -modi drun,run -show drun"
