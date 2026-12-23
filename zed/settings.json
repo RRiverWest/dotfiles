@@ -7,6 +7,10 @@
 // custom settings, run `zed: open default settings` from the
 //
 {
+  "terminal": {
+    "font_weight": 300.0,
+    "font_size": 11.0
+  },
   "inlay_hints": {
     "enabled": false
   },
